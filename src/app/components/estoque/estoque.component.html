@@ -1,0 +1,54 @@
+<section class="estoque">
+  <header class="estoque-header">
+    <h2>Estoque de Veículos Elétricos</h2>
+    <p>
+      Escolha um modelo e clique em “Reservar Veículo” para salvar no seu
+      perfil.
+    </p>
+  </header>
+
+  @if (carregando) {
+    <p>Carregando estoque...</p>
+  } @else if (erro) {
+    <p class="erro">{{ erro }}</p>
+  } @else {
+    <div class="grid">
+      @for (carro of carros; track carro.id) {
+        <article class="card">
+          <img
+            class="foto"
+            [src]="'images/' + carro.foto"
+            [alt]="carro.modelo"
+          />
+
+          <div class="info">
+            <h3 class="modelo">{{ carro.modelo }}</h3>
+
+            <p class="preco">{{ carro.preco | currency: "BRL" }}</p>
+
+            <div class="acoes">
+              <button
+                type="button"
+                class="btn"
+                (click)="reservar(carro)"
+                [disabled]="jaReservado(carro.id)"
+              >
+                {{ jaReservado(carro.id) ? "Reservado" : "Reservar Veículo" }}
+              </button>
+
+              @if (jaReservado(carro.id)) {
+                <button
+                  type="button"
+                  class="btn btn-sec"
+                  (click)="removerReserva(carro.id)"
+                >
+                  Remover
+                </button>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

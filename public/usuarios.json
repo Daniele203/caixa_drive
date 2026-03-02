@@ -1,0 +1,5 @@
+[
+  { "id": 1, "usuario": "João da Silva", "senha": "123456" },
+  { "id": 2, "usuario": "Ricardo Dias", "senha": "234567" },
+  { "id": 3, "usuario": "Mario de Souza", "senha": "345678" }
+]

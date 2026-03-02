@@ -1,0 +1,14 @@
+<nav>
+  <div>CaixaDrive Concessionária</div>
+
+  <div class="nav-links">
+    <a routerLink="/dashboard/estoque" routerLinkActive="active">Estoque</a>
+    <a routerLink="/dashboard/perfil" routerLinkActive="active">Meu Perfil</a>
+
+    <button type="button" (click)="sair()">Sair</button>
+  </div>
+</nav>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

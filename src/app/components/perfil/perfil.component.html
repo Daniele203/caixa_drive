@@ -1,0 +1,67 @@
+<section class="perfil">
+  <header class="perfil-header">
+    <h2>Meu Perfil</h2>
+
+    <p class="sub">
+      @if (usuarioNome) {
+        Cliente: <strong>{{ usuarioNome }}</strong>
+      } @else {
+        Cliente: <strong>Não identificado</strong>
+      }
+    </p>
+  </header>
+
+  @if (carregando) {
+    <p>Carregando suas reservas...</p>
+  } @else if (erro) {
+    <p class="erro">{{ erro }}</p>
+  } @else {
+    <div class="painel">
+      <div class="card-info">
+        <h3>Minhas Reservas</h3>
+        <p>
+          Total de veículos reservados:
+          <strong>{{ carrosReservados.length }}</strong>
+        </p>
+
+        @if (carrosReservados.length > 0) {
+          <button type="button" class="btn btn-sec" (click)="limparTudo()">
+            Limpar Reservas
+          </button>
+        }
+      </div>
+
+      @if (carrosReservados.length === 0) {
+        <div class="vazio">
+          <p>Você ainda não reservou nenhum veículo.</p>
+          <p>Vá no <strong>Estoque</strong> e clique em “Reservar Veículo”.</p>
+        </div>
+      } @else {
+        <div class="grid">
+          @for (carro of carrosReservados; track carro.id) {
+            <article class="card">
+              <img
+                class="foto"
+                [src]="fotoSrc(carro.foto)"
+                [alt]="carro.modelo"
+              />
+
+              <div class="info">
+                <h3>{{ carro.modelo }}</h3>
+                <p class="preco">{{ carro.preco | currency: "BRL" }}</p>
+
+                <button
+                  type="button"
+                  class="btn btn-danger"
+                  (click)="cancelarReserva(carro.id)"
+                >
+                  Cancelar Reserva
+                </button>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </div>
+  }
+</section>

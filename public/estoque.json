@@ -1,0 +1,21 @@
+[
+  {
+    "id": 1,
+    "modelo": "Mercedes",
+    "preco": 200000,
+    "foto": "mercedes.jpg"
+  },
+
+  {
+    "id": 2,
+    "modelo": "BMW",
+    "preco": 300000,
+    "foto": "bmw.jpg"
+  },
+  {
+    "id": 3,
+    "modelo": "Mustang",
+    "preco": 400000,
+    "foto": "mustang.jpg"
+  }
+]
